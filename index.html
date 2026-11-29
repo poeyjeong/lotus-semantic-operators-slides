@@ -2356,8 +2356,7 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
       <!-- PART 4 -->
       <section class="slide" data-part="4">
         <h2>📊Evaluation setup and headline results</h2>
-        <p class="sub">Evaluating LOTUS on 4 real-world tasks (5 datasets total) against existing systems and
-          task-specific pipelines</p>
+        <p class="sub">how LOTUS performs on 4 real-world tasks across 5 datasets</p>
 
         <!-- Task breakdown: 4 Tasks = 5 Datasets -->
         <div class="def" style="margin-bottom:14px;max-width:100%">
@@ -2470,7 +2469,7 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
         </div>
 
         <div class="def" style="max-width:100%; margin-bottom:14px">
-          <b>Two ways to read differences:</b><br>
+          <b>🌟2 Ways to Read the Improvement:</b><br>
           - <b>Percentage-point gap (pp / pts):</b> <code>LOTUS − Base</code> (how many points apart on the same
           scale).<br>
           - <b>Relative gain (%):</b> <code>(LOTUS − Base) / Base × 100%</code> (how much higher LOTUS is compared to
@@ -2603,19 +2602,20 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
       </section>
 
       <section class="slide" data-part="4">
-        <h2>🥊Versus DocETL, UQE and AI UDFs</h2>
-        <div class="def" style="max-width:100%"><b>Takeaway:</b> <b>LOTUS</b> ranks just as accurately as top rival
-          DocETL,
-          but cuts LLM calls by <b>2.3×</b> (5,869 vs. 13,433)—with zero mid-run crashes and without wasting days on
-          millions of brute-force loops.
+        <h2>BioDEX Benchmark: Call Efficiency &amp; Stability vs. Rivals</h2>
+        <div class="def" style="max-width:100%"><b>Takeaway:</b> On BioDEX (Llama-70B), <b>LOTUS</b> matches top rival
+          DocETL in ranking quality while cutting LLM calls by <b>2.3×</b> (−56.3%)—with zero mid-run crashes and
+          without wasting ~24.8 days on brute-force loops.
         </div>
 
         <!-- Unified Visual Benchmark (Replaces redundant Table + Dual Bar Chart while keeping 100% of data) -->
         <svg class="diag" viewBox="0 0 900 315" role="img" aria-labelledby="bioChartTitle">
-          <title id="bioChartTitle">BioDEX Benchmark (Llama-70B): Unified comparison of Ranking Quality, Runtime, and LLM Call Efficiency</title>
+          <title id="bioChartTitle">BioDEX Benchmark (Llama-70B): Unified comparison of Ranking Quality, Runtime, and
+            LLM Call Efficiency</title>
 
           <!-- Top Caption -->
-          <text class="dh" x="16" y="22">BioDEX Benchmark (Llama-70B) — Ranking Quality, Runtime &amp; LLM Call Efficiency</text>
+          <text class="dh" x="16" y="22">BioDEX Benchmark (Llama-70B) — Ranking Quality, Runtime &amp; LLM Call
+            Efficiency</text>
 
           <!-- Column Headers -->
           <text class="dsub" x="16" y="46" font-weight="bold">Method</text>
@@ -2698,75 +2698,20 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
           <rect x="10" y="248" width="880" height="56" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1" />
           <text class="dtxt" x="22" y="269" fill="#991b1b">AI UDF nested loop (estimated, not run — off-scale)</text>
           <text class="dsub" x="22" y="288" fill="#7f1d1d">
-            • Quality: N/A   |   • Runtime: 2,144,560 s (~595.7 hrs / ~24.8 days)   |   • LLM Calls: 6,092,500 (~1,038× LOTUS — too costly to run)
+            - Quality: N/A | • Runtime: 2,144,560 s (~595.7 hrs / ~24.8 days) | • LLM Calls: 6,092,500 (~1,038× LOTUS —
+            too costly to run)
           </text>
         </svg>
-
-        <div class="grid">
-          <div class="box">
-            <h3>Cost &amp; math checks</h3>
-            <!-- Mini Visual: Call Volume Ratio -->
-            <svg viewBox="0 0 380 58" width="100%" height="58" role="img" aria-label="LLM call count comparison diagram"
-              style="margin:4px 0 8px">
-              <text x="4" y="15" font-size="8" font-weight="bold" fill="#0f766e">LOTUS (5,869)</text>
-              <rect x="92" y="6" width="24" height="11" rx="2" fill="#0f766e" />
-              <text x="122" y="15" font-size="7.5" fill="#0f172a">1.0×</text>
-
-              <text x="4" y="31" font-size="8" font-weight="bold" fill="#d97706">DocETL (13,433)</text>
-              <rect x="92" y="22" width="55" height="11" rx="2" fill="#d97706" />
-              <text x="153" y="31" font-size="7.5" fill="#0f172a">2.29× (−56.3% with LOTUS)</text>
-
-              <text x="4" y="47" font-size="8" font-weight="bold" fill="#dc2626">AI UDF (6.09M)</text>
-              <rect x="92" y="38" width="230" height="11" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="1" />
-              <text x="328" y="47" font-size="7.5" font-weight="bold" fill="#dc2626">~1,038×</text>
-            </svg>
-            <ul>
-              <li><b>Calls vs. AI UDF:</b> <code>6,092,500 ÷ 5,869 ≈ 1,038×</code> (~1,000× more calls).</li>
-              <li><b>Runtime vs. AI UDF:</b> <code>2,144,560 s ÷ 3,600 ≈ 595.7 hrs</code> (~24.8 days).</li>
-              <li><b>Calls vs. DocETL:</b> <code>13,433 ÷ 5,869 ≈ 2.29×</code> as many calls; LOTUS saves
-                <code>(13,433 − 5,869) ÷ 13,433 ≈ 56.3%</code> of calls.
-              </li>
-              <li><b>UQE:</b> gets <code>0.115</code> RP@5 vs. <code>0.106</code> from plain search despite
-                <code>15,000</code> calls.
-              </li>
-            </ul>
-          </div>
-          <div class="box">
-            <h3>Reliability &amp; other settings</h3>
-            <!-- Mini Visual: DocETL Run Reliability -->
-            <svg viewBox="0 0 380 58" width="100%" height="58" role="img"
-              aria-label="DocETL optimizer run reliability diagram" style="margin:4px 0 8px">
-              <text x="4" y="17" font-size="8" font-weight="bold" fill="#334155">DocETL runs:</text>
-              <rect x="74" y="7" width="56" height="15" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
-              <text x="102" y="17" font-size="7.5" font-weight="bold" fill="#166534" text-anchor="middle">Pass #1</text>
-              <rect x="136" y="7" width="56" height="15" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
-              <text x="164" y="17" font-size="7.5" font-weight="bold" fill="#166534" text-anchor="middle">Pass #2</text>
-              <rect x="198" y="7" width="56" height="15" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
-              <text x="226" y="17" font-size="7.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Fail #3</text>
-              <text x="262" y="17" font-size="7.5" fill="#64748b">(~1/3 fail rate)</text>
-
-              <text x="4" y="42" font-size="8" font-weight="bold" fill="#0f766e">BioDEX (n=500):</text>
-              <text x="74" y="42" font-size="7.5" fill="#0f172a">LOTUS 0.289 / 0.296 vs. DocETL 0.268 / 0.287</text>
-            </svg>
-            <ul>
-              <li><b>DocETL failures:</b> its GPT-4o optimizer fails in ~1 of 3 runs; reported scores average only
-                successful runs (0 on SciFact).</li>
-              <li><b>Original DocETL setup</b> (GPT-4o-mini, n=500): LOTUS gets <code>0.289 / 0.296</code> vs. DocETL
-                <code>0.268 / 0.287</code> (RP@5 / RP@10).
-              </li>
-              <li><b>HellaSwag-bench ranking:</b> pointwise (AI UDF: <code>0.091</code>) and listwise (DocETL:
-                <code>0.246</code>) trail the reranker (<code>0.461</code>).
-              </li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section class="slide" data-part="4">
-        <h2>Full baselines and the runtime trade-off</h2>
-        <div class="def" style="max-width:100%"><b>Takeaway:</b> LOTUS leads on ranking quality and call count, but it
-          is <b>not always
-            faster</b>. In DocETL's original setup, DocETL finishes sooner while LOTUS makes fewer calls.</div>
+        <h2>SciFact, HellaSwag &amp; Original DocETL: Runtime Trade-Offs</h2>
+        <div class="def" style="max-width:100%"><b>Takeaway:</b> Across pure ranking and join-and-rank tasks, LOTUS
+          leads on quality and call count, but is <b>not always faster</b>—lower per-call token usage lets DocETL finish
+          sooner in its original setup.</div>
+
+        <p class="sub" style="margin-top: 12px; margin-bottom: 6px;"><b>Task 1: Pure Semantic Ranking
+            (<code>sem_topk</code> on SciFact &amp; HellaSwag)</b></p>
         <div style="overflow-x:auto">
           <table>
             <tr>
@@ -2779,9 +2724,12 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
             <tr>
               <td>Search (embeddings)</td>
               <td class="n">0.712</td>
-              <td class="n">0.119</td>
-              <td class="n">0.009</td>
-              <td class="n">0.008</td>
+              <td class="n">0.119 <span style="font-size: 0.75em; color: rgba(220, 38, 38, 0.75);"><br>(low
+                  score)</span></td>
+              <td class="n">0.009 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(super
+                  fast)</span></td>
+              <td class="n">0.008 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(super
+                  fast)</span></td>
             </tr>
             <tr>
               <td>Reranker (MixedBread cross-encoder)</td>
@@ -2799,24 +2747,32 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
             </tr>
             <tr>
               <td>DocETL (Llama-70B optimizer)</td>
-              <td class="n">no successful run</td>
+              <td class="n" style="color: #dc2626;">⚠️no successful run</td>
               <td class="n">0.246</td>
               <td class="n">N/A</td>
               <td class="n">14.1</td>
             </tr>
             <tr class="hl">
               <td>LOTUS (sem_topk)</td>
-              <td class="n">0.765</td>
-              <td class="n">0.919</td>
-              <td class="n">36.3</td>
-              <td class="n">57.0</td>
+              <td class="n">0.765 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(highest
+                  score)</span></td>
+              <td class="n">0.919 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(highest
+                  score)</span></td>
+              <td class="n">36.3 <span style="font-size: 0.75em; color: rgba(220, 38, 38, 0.75);"><br>(longer
+                  runtime)</span></td>
+              <td class="n">57.0 <span style="font-size: 0.75em; color: rgba(220, 38, 38, 0.75);"><br>(longer
+                  runtime)</span></td>
             </tr>
           </table>
+          <p class="src warn"><b>Note:</b> Higher nDCG@10 = better, lower ET (s) = faster</p>
         </div>
+
+        <p class="sub" style="margin-top: 16px; margin-bottom: 6px;"><b>Task 2: Join + Rank Pipeline (Original DocETL
+            Benchmark Setup)</b></p>
         <div style="overflow-x:auto">
           <table>
             <tr>
-              <th>Method (original DocETL setup)</th>
+              <th>Method</th>
               <th class="n">RP@5</th>
               <th class="n">RP@10</th>
               <th class="n">ET (s)</th>
@@ -2831,30 +2787,26 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
             </tr>
             <tr class="hl">
               <td>LOTUS join + rank</td>
-              <td class="n">0.289</td>
-              <td class="n">0.296</td>
-              <td class="n">647</td>
-              <td class="n">32,026</td>
+              <td class="n">0.289 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(slightly
+                  higher)</span></td>
+              <td class="n">0.296 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(slightly
+                  higher)</span></td>
+              <td class="n">647 <span style="font-size: 0.75em; color: rgba(220, 38, 38, 0.75);"><br>(longer
+                  runtime)</span></td>
+              <td class="n">32,026 <span style="font-size: 0.75em; color: rgba(22, 163, 74, 0.8);"><br>(fewer
+                  calls)</span></td>
             </tr>
           </table>
+          <p class="src warn"><b>Note:</b> RP@5 & RP@10 higher = better</p>
         </div>
-        <ul>
-          <li><b>Ranking:</b> LOTUS is ahead on RP@5 and RP@10 in this setup.</li>
-          <li><b>Runtime:</b> DocETL is about 10% faster (583 s vs. 647 s) because its per-call token use is lower.
-            LOTUS makes about 10% fewer calls.</li>
-          <li><b>SciFact margin:</b> the reranker is trained for relevance retrieval, so it is a strong baseline there.
-            LOTUS's lead is small (+0.024).</li>
-          <li><b>DocETL failures:</b> its GPT-4o optimizer produced no successful run on SciFact or HellaSwag. Its
-            Llama-70B optimizer produced none on SciFact. Reported DocETL numbers average successful runs only.</li>
-        </ul>
       </section>
 
       <section class="slide" data-part="4">
         <h2>Do the guarantees hold?</h2>
-        <p class="sub">Section 5.5: sem_filter on FEVER · Oracle: Llama-70B · Proxies: Llama-8B &amp; TinyLlama-1B · δ =
+        <p class="sub"><b>sem_filter on FEVER</b> · Oracle: Llama-70B · Proxies: Llama-8B &amp; TinyLlama-1B · δ =
           0.2, 0.4</p>
         <!-- Visual 1: Cost curve & error guarantee (SVG charts) -->
-        <svg class="diag" viewBox="0 0 900 250" role="img" aria-labelledby="guarChartTitle">
+        <svg class="diag" viewBox="0 0 900 262" role="img" aria-labelledby="guarChartTitle">
           <title id="guarChartTitle">Proxy cost curve across accuracy targets and observed failure rate vs error budget
             delta</title>
           <defs>
@@ -2863,44 +2815,58 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
             </marker>
           </defs>
           <!-- Left panel: Cost curve by proxy strength -->
-          <rect class="dbox" x="12" y="12" width="428" height="226" rx="8" />
+          <rect class="dbox" x="12" y="12" width="428" height="238" rx="8" />
           <text class="dh" x="28" y="34">1 · Oracle calls vs. accuracy target (γ)</text>
           <text class="dsub" x="28" y="50">Non-linear rise; weaker proxy needs more calls at same γ</text>
-          <line class="dl" x1="68" y1="196" x2="405" y2="196" marker-end="url(#gChArr)" />
-          <line class="dl" x1="68" y1="196" x2="68" y2="66" marker-end="url(#gChArr)" />
-          <text class="dsub" x="236" y="216" text-anchor="middle">Target γ (recall / precision goal)</text>
-          <text class="dsub" x="58" y="132" text-anchor="end">Oracle</text>
-          <text class="dsub" x="58" y="146" text-anchor="end">calls</text>
+
+          <!-- Axes -->
+          <line class="dl" x1="78" y1="196" x2="412" y2="196" marker-end="url(#gChArr)" />
+          <line class="dl" x1="78" y1="196" x2="78" y2="66" marker-end="url(#gChArr)" />
+
+          <!-- X-axis label & direction hint -->
+          <text class="dsub" x="245" y="216" text-anchor="middle">Target γ (recall / precision goal)</text>
+          <text class="dsub" x="245" y="230" text-anchor="middle"
+            style="font-size: 9px; fill: #0f766e; font-weight: 600;">Further right = higher accuracy required →</text>
+
+          <!-- Y-axis label & direction hint -->
+          <text class="dsub" x="68" y="120" text-anchor="end">Oracle</text>
+          <text class="dsub" x="68" y="133" text-anchor="end">calls</text>
+          <text class="dsub" x="68" y="149" text-anchor="end"
+            style="font-size: 8.5px; fill: #b45309; font-weight: 600;">↑ Higher</text>
+          <text class="dsub" x="68" y="160" text-anchor="end"
+            style="font-size: 8.5px; fill: #b45309; font-weight: 600;">cost</text>
+
           <!-- Visual cue: shaded gap between weaker & stronger proxy -->
-          <path d="M78 186 Q210 176, 300 138 T390 74 L390 118 Q315 162, 220 184 T78 190 Z" fill="#fef3c7"
+          <path d="M88 186 Q218 176, 308 138 T398 74 L398 118 Q323 162, 228 184 T88 190 Z" fill="#fef3c7"
             fill-opacity="0.45" />
           <!-- TinyLlama curve (higher calls, curved steep rise) -->
-          <path d="M78 186 Q210 176, 300 138 T390 74" stroke="#b45309" stroke-width="2.4" fill="none"
+          <path d="M88 186 Q218 176, 308 138 T398 74" stroke="#b45309" stroke-width="2.4" fill="none"
             stroke-dasharray="5,3" />
-          <circle cx="390" cy="74" r="4" fill="#b45309" />
+          <circle cx="398" cy="74" r="4" fill="#b45309" />
           <!-- Llama-8B curve (lower calls, gentler rise) -->
-          <path d="M78 190 Q220 184, 315 162 T390 118" stroke="#0f766e" stroke-width="2.4" fill="none" />
-          <circle cx="390" cy="118" r="4" fill="#0f766e" />
+          <path d="M88 190 Q228 184, 323 162 T398 118" stroke="#0f766e" stroke-width="2.4" fill="none" />
+          <circle cx="398" cy="118" r="4" fill="#0f766e" />
+
           <!-- Mini visual callout: Extra oracle calls badge -->
-          <g transform="translate(82, 66)">
+          <g transform="translate(92, 66)">
             <rect x="0" y="0" width="154" height="24" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1" />
             <circle cx="13" cy="12" r="7" fill="#fde68a" stroke="#d97706" stroke-width="1" />
             <text x="13" y="15" font-size="6.5" font-weight="bold" fill="#92400e" text-anchor="middle">70B</text>
             <text x="26" y="15" font-size="7.5" fill="#78350f">Steep jump near high γ</text>
           </g>
           <!-- Legend -->
-          <line x1="270" y1="78" x2="294" y2="78" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5,3" />
-          <text class="dsub" x="300" y="82">TinyLlama-1B (weaker)</text>
-          <line x1="270" y1="98" x2="294" y2="98" stroke="#0f766e" stroke-width="2.4" />
-          <text class="dsub" x="300" y="102">Llama-8B (stronger)</text>
+          <line x1="278" y1="78" x2="302" y2="78" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5,3" />
+          <text class="dsub" x="308" y="82">TinyLlama-1B (weaker)</text>
+          <line x1="278" y1="98" x2="302" y2="98" stroke="#0f766e" stroke-width="2.4" />
+          <text class="dsub" x="308" y="102">Llama-8B (stronger)</text>
 
           <!-- Right panel: Observed failure rate vs delta (Matches Fig 7d) -->
-          <rect class="dbox" x="458" y="12" width="430" height="226" rx="8" />
+          <rect class="dbox" x="458" y="12" width="430" height="238" rx="8" />
           <text class="dh" x="474" y="34">2 · Observed vs. configured failure prob. (δ)</text>
-          <text class="dsub" x="474" y="50">Fig 7d: γ_R = γ_P = 0.9 · TinyLlama-1B proxy · 50 trials</text>
+          <text class="dsub" x="474" y="50">γ_R = γ_P = 0.9 · TinyLlama-1B proxy · 50 trials</text>
           <line class="dl" x1="518" y1="196" x2="855" y2="196" marker-end="url(#gChArr)" />
           <line class="dl" x1="518" y1="196" x2="518" y2="66" marker-end="url(#gChArr)" />
-          <text class="dsub" x="686" y="226" text-anchor="middle">Configured Failure Prob. (δ)</text>
+          <text class="dsub" x="686" y="230" text-anchor="middle">Configured Failure Prob. (δ)</text>
           <text class="dsub" x="508" y="126" text-anchor="end">Observed</text>
           <text class="dsub" x="508" y="140" text-anchor="end">Fail Prob.</text>
 
@@ -2972,9 +2938,9 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
 
       <section class="slide" data-part="4">
         <h2>Optimizer efficiency, cascades &amp; ablations</h2>
-        <p class="sub">Section 5 takeaways: how LOTUS saves compute, tunes sampling, and handles edge cases</p>
+        <p class="sub">Section 5 takeaways: how LOTUS cuts cost &amp; time, picks samples, and handles limits</p>
 
-        <svg class="diag" viewBox="0 0 900 190" role="img" aria-labelledby="ablationDiagTitle">
+        <svg class="diag" viewBox="0 0 900 205" role="img" aria-labelledby="ablationDiagTitle">
           <title id="ablationDiagTitle">How LOTUS optimizer, cascades, and sampling work together in evaluation</title>
           <defs>
             <marker id="optArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
@@ -2982,58 +2948,89 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
             </marker>
           </defs>
 
-          <rect class="dbox" x="14" y="24" width="200" height="142" rx="8" />
-          <text class="dtxt" x="114" y="48" text-anchor="middle">1. Sample &amp; Estimate</text>
-          <text class="dsub" x="114" y="68" text-anchor="middle">Small sample (e.g., 0.01%</text>
-          <text class="dsub" x="114" y="84" text-anchor="middle">with min floor s = 100)</text>
-          <text class="dsub" x="114" y="106" text-anchor="middle">Estimates proxy behavior</text>
-          <text class="dsub" x="114" y="122" text-anchor="middle">and statistical bounds</text>
-          <text class="dsub" x="114" y="138" text-anchor="middle">before full execution.</text>
+          <!-- 1. Sample & Estimate: วงกลมตัวแทนกลุ่มข้อมูล + กรอบสี่เหลี่ยมประครอบตัวอย่างเล็กๆ -->
+          <rect class="dbox" x="14" y="18" width="200" height="172" rx="8" />
+          <circle cx="52" cy="40" r="9" fill="#dce6f2" stroke="#5b6675" stroke-width="1.5" />
+          <circle cx="66" cy="44" r="6" fill="#dce6f2" stroke="#5b6675" stroke-width="1.5" />
+          <rect x="44" y="31" width="30" height="22" rx="3" fill="none" stroke="#2563eb" stroke-width="1.5"
+            stroke-dasharray="3 2" />
+          <text class="dtxt" x="124" y="45" text-anchor="middle">1. Sample &amp; Estimate</text>
+          <text class="dsub" x="114" y="68" text-anchor="middle">Take a small sample (e.g., 0.01%</text>
+          <text class="dsub" x="114" y="84" text-anchor="middle">but at least s = 100 items)</text>
+          <text class="dsub" x="114" y="106" text-anchor="middle">Check how the fast/cheap</text>
+          <text class="dsub" x="114" y="122" text-anchor="middle">method behaves before</text>
+          <text class="dsub" x="114" y="138" text-anchor="middle">running on all data.</text>
+          <line x1="34" y1="162" x2="194" y2="162" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="64" cy="162" r="5" fill="#2563eb" />
+          <text class="dsub" x="124" y="177" text-anchor="middle">s ≥ 100 floor check</text>
 
-          <line class="dl" x1="214" y1="95" x2="246" y2="95" marker-end="url(#optArr)" />
+          <line class="dl" x1="214" y1="104" x2="246" y2="104" marker-end="url(#optArr)" />
 
-          <rect class="dbox" x="250" y="24" width="200" height="142" rx="8" />
-          <text class="dtxt" x="350" y="48" text-anchor="middle">2. Filter / Cascade</text>
-          <text class="dsub" x="350" y="68" text-anchor="middle">Cheap proxy / smaller</text>
-          <text class="dsub" x="350" y="84" text-anchor="middle">model handles clear cases</text>
-          <text class="dsub" x="350" y="106" text-anchor="middle">Uncertain tuples escalate</text>
-          <text class="dsub" x="350" y="122" text-anchor="middle">to stronger / oracle LLM</text>
-          <text class="dsub" x="350" y="138" text-anchor="middle">under (γ, δ) targets.</text>
+          <!-- 2. Filter / Cascade: สามเหลี่ยมกรอง (ตัวเล็กผ่านตรง / ตัวก้ำกึ่งพุ่งขึ้นไปหาตัวใหญ่) -->
+          <rect class="dbox" x="250" y="18" width="200" height="172" rx="8" />
+          <polygon points="274,33 298,33 289,45 289,53 283,53 283,45" fill="#e2e8f0" stroke="#5b6675"
+            stroke-width="1.5" />
+          <text class="dtxt" x="360" y="45" text-anchor="middle">2. Filter / Cascade</text>
+          <text class="dsub" x="350" y="68" text-anchor="middle">Fast/cheap model handles</text>
+          <text class="dsub" x="350" y="84" text-anchor="middle">clear and easy items first</text>
+          <text class="dsub" x="350" y="106" text-anchor="middle">Tricky or unsure items go</text>
+          <text class="dsub" x="350" y="122" text-anchor="middle">to the strong/oracle LLM</text>
+          <text class="dsub" x="350" y="138" text-anchor="middle">to meet (γ, δ) goals.</text>
+          <line x1="275" y1="164" x2="335" y2="164" stroke="#16a34a" stroke-width="2" />
+          <polygon points="335,160 342,164 335,168" fill="#16a34a" />
+          <text class="dsub" x="372" y="168" text-anchor="start">Easy → Fast</text>
+          <line x1="275" y1="178" x2="335" y2="178" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" />
+          <polygon points="335,174 342,178 335,182" fill="#d97706" />
+          <text class="dsub" x="372" y="182" text-anchor="start">Unsure → Oracle</text>
 
-          <line class="dl" x1="450" y1="95" x2="482" y2="95" marker-end="url(#optArr)" />
+          <line class="dl" x1="450" y1="104" x2="482" y2="104" marker-end="url(#optArr)" />
 
-          <rect class="dacc" x="486" y="24" width="194" height="142" rx="8" />
-          <text class="dtxt" x="583" y="48" text-anchor="middle">3. Lower Cost &amp; Latency</text>
-          <text class="dsub" x="583" y="68" text-anchor="middle">Fewer expensive LLM calls</text>
-          <text class="dsub" x="583" y="84" text-anchor="middle">and faster runtime across</text>
-          <text class="dsub" x="583" y="106" text-anchor="middle">operator plans while</text>
-          <text class="dsub" x="583" y="122" text-anchor="middle">preserving target accuracy</text>
-          <text class="dsub" x="583" y="138" text-anchor="middle">across repeated runs.</text>
+          <!-- 3. Save Cost & Time: แท่งกราฟเปรียบเทียบต้นทุน/เวลาลดลง -->
+          <rect class="dacc" x="486" y="18" width="194" height="172" rx="8" />
+          <rect x="502" y="42" width="6" height="10" rx="1" fill="#94a3b8" />
+          <rect x="511" y="37" width="6" height="15" rx="1" fill="#94a3b8" />
+          <rect x="520" y="32" width="6" height="20" rx="1" fill="#16a34a" />
+          <text class="dtxt" x="588" y="45" text-anchor="middle">3. Save Cost &amp; Time</text>
+          <text class="dsub" x="583" y="68" text-anchor="middle">Far fewer expensive LLM</text>
+          <text class="dsub" x="583" y="84" text-anchor="middle">calls and much faster runs</text>
+          <text class="dsub" x="583" y="106" text-anchor="middle">while keeping accuracy</text>
+          <text class="dsub" x="583" y="122" text-anchor="middle">close to target across</text>
+          <text class="dsub" x="583" y="138" text-anchor="middle">repeated runs.</text>
+          <rect x="506" y="165" width="154" height="8" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+          <rect x="506" y="165" width="126" height="8" rx="4" fill="#16a34a" />
+          <text class="dsub" x="583" y="184" text-anchor="middle">Meets (γ, δ) accuracy band</text>
 
-          <line class="dl" x1="680" y1="95" x2="704" y2="95" marker-end="url(#optArr)" />
+          <line class="dl" x1="680" y1="104" x2="704" y2="104" marker-end="url(#optArr)" />
 
-          <rect class="dbox" x="708" y="24" width="178" height="142" rx="8" />
-          <text class="dtxt" x="797" y="48" text-anchor="middle">4. Watch-outs / Limits</text>
-          <text class="dsub" x="797" y="68" text-anchor="middle">Sample size &amp; skew matter</text>
-          <text class="dsub" x="797" y="84" text-anchor="middle">for small/rare groups;</text>
-          <text class="dsub" x="797" y="106" text-anchor="middle">looser γ speeds up runs</text>
-          <text class="dsub" x="797" y="122" text-anchor="middle">but lowers accuracy floor;</text>
-          <text class="dsub" x="797" y="138" text-anchor="middle">semantic tasks stay noisy.</text>
+          <!-- 4. Watch-outs / Limits: สามเหลี่ยมเตือน + จุดเล็กๆ แทนกลุ่มหายาก/ความเบ้ -->
+          <rect class="dbox" x="708" y="18" width="178" height="172" rx="8" />
+          <polygon points="732,31 743,51 721,51" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+          <line x1="732" y1="37" x2="732" y2="44" stroke="#d97706" stroke-width="1.8" />
+          <circle cx="732" cy="47.5" r="1.2" fill="#d97706" />
+          <text class="dtxt" x="804" y="45" text-anchor="middle">4. Watch-outs / Limits</text>
+          <text class="dsub" x="797" y="68" text-anchor="middle">Small or rare groups can</text>
+          <text class="dsub" x="797" y="84" text-anchor="middle">get missed if skew is high;</text>
+          <text class="dsub" x="797" y="106" text-anchor="middle">lower γ means faster runs</text>
+          <text class="dsub" x="797" y="122" text-anchor="middle">but lower accuracy floor;</text>
+          <text class="dsub" x="797" y="138" text-anchor="middle">meaning tasks stay noisy.</text>
+          <circle cx="728" cy="168" r="7" fill="#e2e8f0" stroke="#5b6675" stroke-width="1.2" />
+          <circle cx="745" cy="169" r="2.2" fill="#dc2626" />
+          <text class="dsub" x="812" y="172" text-anchor="middle">Skew &amp; rare class risk</text>
         </svg>
         <div class="box">
-          <h3>Ablations to highlight</h3>
+          <h3>Key takeaways from ablations</h3>
           <ul>
-            <li><b>Sample floor &amp; ratio:</b> Tiny datasets need a minimum sample floor so threshold estimation
-              isn't overly noisy.</li>
-            <li><b>Accuracy target (γ) &amp; error budget (δ):</b> Tighter targets require more oracle/heavy calls;
-              looser targets gain speed.</li>
+            <li><b>Minimum sample size (s = 100):</b> Tiny datasets need a minimum sample count so threshold tuning
+              doesn't go off track.</li>
+            <li><b>Accuracy target (γ) &amp; error budget (δ):</b> Stricter accuracy needs more heavy LLM calls; looser
+              goals run faster.</li>
           </ul>
         </div>
       </section>
 
       <section class="slide" data-part="4">
         <h2>Where the optimizer savings come from</h2>
-        <p class="sub">Each optimization measured against its own reference algorithm (Sections 3 and 5)</p>
+        <p class="sub">Each optimization measured against its own reference algorithm</p>
         <div class="def" style="max-width:100%">
           <b>Takeaway:</b> Each optimization trades a small, controlled amount of accuracy for a large
           cost cut. The accuracy target sets how much loss is acceptable.
@@ -3046,29 +3043,171 @@ papers_df.<span class="k">sem_group_by</span>(<span class="s">"What is the main 
               <th class="n">Measured effect</th>
               <th>Accuracy effect</th>
             </tr>
+
+            <!-- 1. sem_filter -->
             <tr>
-              <td><code>sem_filter</code> (proxy cascade)</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" style="flex-shrink:0;">
+                    <polygon points="4,5 26,5 19,18 19,31 11,31 11,18" fill="none" stroke="#5b6675" stroke-width="1.6"
+                      stroke-linejoin="round" />
+                    <line x1="25" y1="18" x2="35" y2="18" stroke="#5b6675" stroke-width="1.6" />
+                    <polygon points="34,14 40,18 34,22" fill="#5b6675" />
+                    <rect x="41" y="11" width="12" height="14" rx="2" fill="none" stroke="#5b6675" stroke-width="1.6" />
+                  </svg>
+                  <div><code>sem_filter</code><br><span style="font-size:0.85em;opacity:0.85;">(proxy cascade)</span>
+                  </div>
+                </div>
+              </td>
               <td>FEVER, Llama-8B proxy</td>
-              <td class="n">1.7× lower batched time (190 s vs. 329 s)</td>
-              <td>99.8% of unoptimized accuracy (91.0 vs. 91.2)</td>
+              <td class="n">
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;">
+                  <span>1.7× lower batched time (190 s vs. 329 s)</span>
+                  <!-- time: 329s -> 190s -->
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="4" y="6" width="54" height="7" rx="3" fill="#5b6675" fill-opacity="0.35" />
+                    <rect x="4" y="18" width="31" height="7" rx="3" fill="#2e7d32" />
+                    <polygon points="40,19 46,21.5 40,24" fill="#2e7d32" />
+                  </svg>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                   <!-- almost full 99.8% -->
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="2" y="8" width="50" height="12" rx="6" fill="#5b6675" fill-opacity="0.2" />
+                    <rect x="2" y="8" width="49" height="12" rx="6" fill="#2e7d32" fill-opacity="0.85" />
+                  </svg>
+                  <span><b>99.8%</b> of unoptimized accuracy (91.0 vs. 91.2)</span>
+                </div>
+              </td>
             </tr>
+
+            <!-- 2. sem_join -->
             <tr>
-              <td><code>sem_join</code> (plan selection)</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="19" cy="18" r="10" fill="none" stroke="#5b6675" stroke-width="1.6" />
+                    <circle cx="31" cy="18" r="10" fill="none" stroke="#5b6675" stroke-width="1.6" />
+                    <path d="M25 10.2 A10 10 0 0 1 25 25.8 A10 10 0 0 1 25 10.2 Z" fill="#5b6675" fill-opacity="0.22" />
+                    <line x1="43" y1="18" x2="50" y2="18" stroke="#5b6675" stroke-width="1.6" />
+                    <polygon points="49,15 54,18 49,21" fill="#5b6675" />
+                  </svg>
+                  <div><code>sem_join</code><br><span style="font-size:0.85em;opacity:0.85;">(plan selection)</span>
+                  </div>
+                </div>
+              </td>
               <td>BioDEX, Llama-70B</td>
-              <td class="n">Plan 2: 5,290 calls vs. 27,687 for Plan 1; about 1,000× fewer than the reference</td>
-              <td>RP@5 0.212 vs. 0.154 (+37%)</td>
+              <td class="n">
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;">
+                  <span>Plan 2: 5,290 calls vs. 27,687 for Plan 1; about 1,000× fewer than the reference</span>
+                   <!-- number of calls decreased -->
+                  <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="12" cy="10" r="3" fill="#5b6675" fill-opacity="0.45" />
+                    <circle cx="22" cy="8" r="3" fill="#5b6675" fill-opacity="0.45" />
+                    <circle cx="17" cy="17" r="3" fill="#5b6675" fill-opacity="0.45" />
+                    <circle cx="11" cy="23" r="3" fill="#5b6675" fill-opacity="0.45" />
+                    <circle cx="23" cy="22" r="3" fill="#5b6675" fill-opacity="0.45" />
+                    <line x1="30" y1="16" x2="42" y2="16" stroke="#2e7d32" stroke-width="1.6" />
+                    <polygon points="41,13 46,16 41,19" fill="#2e7d32" />
+                    <circle cx="53" cy="16" r="5" fill="#2e7d32" />
+                  </svg>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <!-- bar chart score higher -->
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="6" y="13" width="12" height="11" rx="2" fill="#5b6675" fill-opacity="0.4" />
+                    <rect x="24" y="6" width="12" height="18" rx="2" fill="#2e7d32" />
+                    <polygon points="43,14 47,8 51,14" fill="#2e7d32" />
+                  </svg>
+                  <span>RP@5 0.212 vs. 0.154 (+37%)</span>
+                </div>
+              </td>
             </tr>
+
+            <!-- 3. sem_group_by -->
             <tr>
-              <td><code>sem_group_by</code> (proxy assignment)</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="14" cy="12" r="7" fill="none" stroke="#5b6675" stroke-width="1.5"
+                      stroke-dasharray="2,2" />
+                    <circle cx="12" cy="11" r="2" fill="#5b6675" />
+                    <circle cx="16" cy="14" r="2" fill="#5b6675" />
+
+                    <circle cx="40" cy="12" r="7" fill="none" stroke="#5b6675" stroke-width="1.5"
+                      stroke-dasharray="2,2" />
+                    <circle cx="38" cy="13" r="2" fill="#5b6675" />
+                    <circle cx="42" cy="10" r="2" fill="#5b6675" />
+
+                    <circle cx="27" cy="26" r="7" fill="none" stroke="#5b6675" stroke-width="1.5"
+                      stroke-dasharray="2,2" />
+                    <circle cx="25" cy="25" r="2" fill="#5b6675" />
+                    <circle cx="29" cy="27" r="2" fill="#5b6675" />
+                  </svg>
+                  <div><code>sem_group_by</code><br><span style="font-size:0.85em;opacity:0.85;">(proxy
+                      assignment)</span></div>
+                </div>
+              </td>
               <td>647 ArXiv papers, C = 5</td>
-              <td class="n">Proxy only: 17.4× faster than the oracle</td>
-              <td>About 39% less accurate; the accuracy target sets the operating point</td>
+              <td class="n">
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;">
+                  <span>Proxy only: 17.4× faster than the oracle</span>
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="4" y="10" width="32" height="8" rx="4" fill="#2e7d32" />
+                    <polygon points="38,7 50,14 38,21" fill="#2e7d32" />
+                  </svg>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="2" y="8" width="50" height="12" rx="6" fill="#5b6675" fill-opacity="0.2" />
+                    <rect x="2" y="8" width="30" height="12" rx="6" fill="#d97706" />
+                    <line x1="40" y1="5" x2="40" y2="23" stroke="#374151" stroke-width="1.6" stroke-dasharray="2,2" />
+                  </svg>
+                  <span>About 39% less accurate; the accuracy target sets the operating point</span>
+                </div>
+              </td>
             </tr>
+
+            <!-- 4. sem_topk -->
             <tr>
-              <td><code>sem_topk</code> (embedding pivot)</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="56" height="36" viewBox="0 0 56 36" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="7" y="8" width="28" height="5" rx="1.5" fill="#5b6675" />
+                    <rect x="7" y="16" width="21" height="5" rx="1.5" fill="#5b6675" fill-opacity="0.7" />
+                    <rect x="7" y="24" width="14" height="5" rx="1.5" fill="#5b6675" fill-opacity="0.45" />
+                    <line x1="39" y1="6" x2="39" y2="30" stroke="#5b6675" stroke-width="1.6" stroke-dasharray="2,2" />
+                    <polygon points="43,15 49,18 43,21" fill="#5b6675" />
+                  </svg>
+                  <div><code>sem_topk</code><br><span style="font-size:0.85em;opacity:0.85;">(embedding pivot)</span>
+                  </div>
+                </div>
+              </td>
               <td>SciFact and HellaSwag</td>
-              <td class="n">About 10% lower latency on SciFact (36.3 s vs. 40.5 s)</td>
-              <td>SciFact 0.765 vs. 0.771 (−0.006); HellaSwag 0.919 vs. 0.893 (+0.026)</td>
+              <td class="n">
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;">
+                  <span>About 10% lower latency on SciFact (36.3 s vs. 40.5 s)</span>
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <rect x="4" y="6" width="44" height="7" rx="3" fill="#5b6675" fill-opacity="0.35" />
+                    <rect x="4" y="17" width="39" height="7" rx="3" fill="#2e7d32" />
+                  </svg>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <svg width="54" height="28" viewBox="0 0 54 28" aria-hidden="true" style="flex-shrink:0;">
+                    <circle cx="16" cy="14" r="6" fill="none" stroke="#5b6675" stroke-width="1.6" />
+                    <circle cx="36" cy="12" r="6" fill="#2e7d32" fill-opacity="0.85" />
+                  </svg>
+                  <span>SciFact 0.765 vs. 0.771 (−0.006); HellaSwag 0.919 vs. 0.893 (+0.026)</span>
+                </div>
+              </td>
             </tr>
           </table>
         </div>
